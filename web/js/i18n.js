@@ -61,7 +61,7 @@
       language: "اللغة", theme: "المظهر", light: "نهاري", dark: "ليلي", auto: "تلقائي",
       pinLock: "قفل برمز PIN", setPin: "تعيين PIN", enterPin: "أدخل رمز PIN", wrongPin: "رمز خاطئ",
       securePreview: "إخفاء المعاينة من التطبيقات الأخيرة", privacy: "الخصوصية",
-      privacyNote: "كل وثائقك تبقى على هاتفك فقط. لا تُرفع أي وثيقة أو بطاقة إلى أي خادم. الإنترنت يُستعمل فقط للإعلانات، وتنزيل نماذج الترجمة وحزمة OCR العربية عند طلبك، والترجمة عبر الإنترنت فقط بعد موافقتك الصريحة (يُرسل النص وحده). المسح والنسخ والبطاقات وPDF والمكتبة تعمل كلها دون إنترنت ولا تغادر الجهاز.",
+      privacyNote: "كل وثائقك تبقى على هاتفك فقط. لا تُرفع أي وثيقة أو بطاقة إلى أي خادم. الإنترنت يُستعمل فقط للإعلانات، وتنزيل نماذج الترجمة وحزم لغة OCR عند طلبك، والترجمة عبر الإنترنت فقط بعد موافقتك الصريحة (يُرسل النص وحده). المسح والنسخ والبطاقات وPDF والمكتبة تعمل كلها دون إنترنت ولا تغادر الجهاز.",
       adsNote: "الإعلانات تجريبية (TEST) في هذه النسخة ولا تظهر أثناء التصوير أو التعديل أو التصدير أو الطباعة.",
       about: "حول", version: "الإصدار", madeBy: "من تطوير Mhtidap",
       nativeOnly: "هذه الميزة تحتاج تطبيق Android", error: "حدث خطأ", saved: "تم الحفظ",
@@ -77,7 +77,8 @@
       signatureSize: "حجم التوقيع", textSize: "حجم النص", enterText: "أدخل النص",
       freeNote: "جميع الوظائف الأساسية مجانية", printPreview: "معاينة قبل الطباعة",
       a4Note: "ورقة A4 — عدد النسخ والألوان يُختاران في نافذة طباعة Android.",
-      needsInternet: "يحتاج إنترنت", arabicPack: "حزمة العربية (OCR)", latinOffline: "لاتيني — دون إنترنت", downloadingPack: "جارٍ تنزيل حزمة اللغة… أول مرة فقط", offlineError: "لا اتصال بالإنترنت — هذه الميزة تحتاج اتصالاً أول مرة", onlineWarn: "الترجمة عبر الإنترنت سترسل هذا النص إلى خدمة ترجمة خارجية. لا ترسل نصوصاً حساسة. هل تريد المتابعة؟", sendOnline: "إرسال وترجمة", ocrEngine: "محرك OCR"
+      needsInternet: "يحتاج إنترنت", arabicPack: "حزمة العربية (OCR)", latinOffline: "لاتيني — دون إنترنت", downloadingPack: "جارٍ تنزيل حزمة اللغة… أول مرة فقط", offlineError: "لا اتصال بالإنترنت — هذه الميزة تحتاج اتصالاً أول مرة", onlineWarn: "الترجمة عبر الإنترنت سترسل هذا النص إلى خدمة ترجمة خارجية. لا ترسل نصوصاً حساسة. هل تريد المتابعة؟", sendOnline: "إرسال وترجمة", ocrEngine: "محرك OCR",
+      installApp: "تثبيت التطبيق في الهاتف", installHint: "ثبّت Scan Everything Pro في شاشتك الرئيسية ليشتغل كتطبيق، ودون إنترنت بعد أول تحميل.", installSteps: "في Chrome: اضغط ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", installDone: "التطبيق مثبّت ✓", browserOcrNote: "في نسخة الويب، استخراج النص OCR (لاتيني وعربي) يستعمل حزم لغة تُنزَّل مرة واحدة من الإنترنت ثم تعمل دون اتصال؛ الصورة تُعالج في هاتفك ولا تُرفع أبداً.", latinPack: "لاتيني (FR/EN)", printFallback: "تعذّر فتح نافذة الطباعة — تم تنزيل الملف، اطبعه من تطبيق الملفات."
     },
     fr: {
       appName: "Scan Everything Pro", tagline: "Scanner et photocopieuse dans votre poche",
@@ -138,7 +139,7 @@
       language: "Langue", theme: "Thème", light: "Clair", dark: "Sombre", auto: "Auto",
       pinLock: "Verrouillage PIN", setPin: "Définir le PIN", enterPin: "Entrez le code PIN", wrongPin: "Code incorrect",
       securePreview: "Masquer l'aperçu dans les applis récentes", privacy: "Confidentialité",
-      privacyNote: "Tous vos documents restent uniquement sur votre téléphone. Aucun document ni carte n'est envoyé à un serveur. Internet ne sert qu'aux publicités, au téléchargement des modèles de traduction et du pack OCR arabe à votre demande, et à la traduction en ligne uniquement après votre accord explicite (seul le texte est envoyé). Scan, photocopie, cartes, PDF et bibliothèque fonctionnent entièrement hors ligne et ne quittent jamais l'appareil.",
+      privacyNote: "Tous vos documents restent uniquement sur votre téléphone. Aucun document ni carte n'est envoyé à un serveur. Internet ne sert qu'aux publicités, au téléchargement des modèles de traduction et des packs de langue OCR à votre demande, et à la traduction en ligne uniquement après votre accord explicite (seul le texte est envoyé). Scan, photocopie, cartes, PDF et bibliothèque fonctionnent entièrement hors ligne et ne quittent jamais l'appareil.",
       adsNote: "Les publicités sont des TEST dans cette version et n'apparaissent jamais pendant la capture, l'édition, l'export ou l'impression.",
       about: "À propos", version: "Version", madeBy: "Développé par Mhtidap",
       nativeOnly: "Cette fonction nécessite l'application Android", error: "Une erreur est survenue", saved: "Enregistré",
@@ -154,7 +155,8 @@
       signatureSize: "Taille de la signature", textSize: "Taille du texte", enterText: "Entrez le texte",
       freeNote: "Toutes les fonctions de base sont gratuites", printPreview: "Aperçu avant impression",
       a4Note: "Feuille A4 — copies et couleurs se choisissent dans la fenêtre d'impression Android.",
-      needsInternet: "Internet requis", arabicPack: "Pack arabe (OCR)", latinOffline: "Latin — hors ligne", downloadingPack: "Téléchargement du pack de langue… première fois seulement", offlineError: "Pas de connexion internet — cette fonction en a besoin la première fois", onlineWarn: "La traduction en ligne enverra ce texte à un service de traduction externe. N'envoyez pas de texte sensible. Continuer ?", sendOnline: "Envoyer et traduire", ocrEngine: "Moteur OCR"
+      needsInternet: "Internet requis", arabicPack: "Pack arabe (OCR)", latinOffline: "Latin — hors ligne", downloadingPack: "Téléchargement du pack de langue… première fois seulement", offlineError: "Pas de connexion internet — cette fonction en a besoin la première fois", onlineWarn: "La traduction en ligne enverra ce texte à un service de traduction externe. N'envoyez pas de texte sensible. Continuer ?", sendOnline: "Envoyer et traduire", ocrEngine: "Moteur OCR",
+      installApp: "Installer l'application", installHint: "Installez Scan Everything Pro sur votre écran d'accueil : il fonctionnera comme une application, hors ligne après le premier chargement.", installSteps: "Dans Chrome : touchez ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».", installDone: "Application installée ✓", browserOcrNote: "Dans la version web, l'OCR (latin et arabe) utilise des packs de langue téléchargés une seule fois depuis internet, puis hors ligne ; l'image est traitée sur votre téléphone et n'est jamais envoyée.", latinPack: "Latin (FR/EN)", printFallback: "Impossible d'ouvrir l'aperçu d'impression — fichier téléchargé, imprimez-le depuis vos fichiers."
     },
     en: {
       appName: "Scan Everything Pro", tagline: "Scanner and photocopier in your pocket",
@@ -215,7 +217,7 @@
       language: "Language", theme: "Theme", light: "Light", dark: "Dark", auto: "Auto",
       pinLock: "PIN lock", setPin: "Set PIN", enterPin: "Enter PIN", wrongPin: "Wrong PIN",
       securePreview: "Hide preview in recent apps", privacy: "Privacy",
-      privacyNote: "All your documents stay only on your phone. No document or ID card is uploaded to any server. Internet is used only for ads, for translation-model and Arabic-OCR-pack downloads when you ask, and for online translation only after your explicit consent (only the text is sent). Scanning, photocopy, ID cards, PDF tools and the library work fully offline and never leave the device.",
+      privacyNote: "All your documents stay only on your phone. No document or ID card is uploaded to any server. Internet is used only for ads, for translation-model and OCR language-pack downloads when you ask, and for online translation only after your explicit consent (only the text is sent). Scanning, photocopy, ID cards, PDF tools and the library work fully offline and never leave the device.",
       adsNote: "Ads are TEST ads in this version and never appear during capture, editing, export or printing.",
       about: "About", version: "Version", madeBy: "Developed by Mhtidap",
       nativeOnly: "This feature needs the Android app", error: "Something went wrong", saved: "Saved",
@@ -231,7 +233,8 @@
       signatureSize: "Signature size", textSize: "Text size", enterText: "Enter text",
       freeNote: "All core features are free", printPreview: "Preview before printing",
       a4Note: "A4 sheet — copies and colour are chosen in the Android print dialog.",
-      needsInternet: "Needs internet", arabicPack: "Arabic pack (OCR)", latinOffline: "Latin — offline", downloadingPack: "Downloading language pack… first time only", offlineError: "No internet connection — this feature needs one the first time", onlineWarn: "Online translation will send this text to an external translation service. Do not send sensitive text. Continue?", sendOnline: "Send and translate", ocrEngine: "OCR engine"
+      needsInternet: "Needs internet", arabicPack: "Arabic pack (OCR)", latinOffline: "Latin — offline", downloadingPack: "Downloading language pack… first time only", offlineError: "No internet connection — this feature needs one the first time", onlineWarn: "Online translation will send this text to an external translation service. Do not send sensitive text. Continue?", sendOnline: "Send and translate", ocrEngine: "OCR engine",
+      installApp: "Install the app", installHint: "Install Scan Everything Pro on your home screen so it works like an app, offline after the first load.", installSteps: "In Chrome: tap ⋮ then \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.", installDone: "App installed ✓", browserOcrNote: "In the web version, OCR (Latin and Arabic) uses language packs downloaded once from the internet, then works offline; the image is processed on your phone and never uploaded.", latinPack: "Latin (FR/EN)", printFallback: "Could not open the print window — the file was downloaded; print it from your files app."
     }
   };
   g.SEI18N = DICT;

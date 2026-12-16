@@ -149,9 +149,10 @@
   }
 
   /* ---------- file source helpers (native + browser fallback) ---------- */
-  function browserPick(accept, multiple) { return new Promise(function (res, rej) {
+  function browserPick(accept, multiple, capture) { return new Promise(function (res, rej) {
     var inp = document.createElement("input");
     inp.type = "file"; inp.accept = accept; inp.multiple = !!multiple;
+    if (capture) inp.setAttribute("capture", capture);
     inp.onchange = function () { res(Array.prototype.slice.call(inp.files || [])); };
     inp.oncancel = function () { var e = new Error("cancelled"); e.code = "cancelled"; rej(e); };
     inp.click(); }); }
@@ -162,7 +163,8 @@
 
   function capturePhoto() {
     if (N.isNative()) return N.call("capturePhoto", {}, 180000).then(function (d) { return d.dataUrl; });
-    return browserPick("image/*", false).then(function (fs) {
+    // Android Chrome: capture="environment" opens the rear camera directly.
+    return browserPick("image/*", false, "environment").then(function (fs) {
       if (!fs.length) throw cancelled(); return fileToDataUrl(fs[0]); });
   }
   function pickImages(max) {
@@ -209,9 +211,15 @@
   function shareBytes(name, mime, bytes) {
     if (N.isNative()) return N.call("shareFile",
       { name: name, mime: mime, dataBase64: bytesToBase64(bytes) }, 120000);
-    var file = new File([bytes], name, { type: mime });
-    if (navigator.canShare && navigator.canShare({ files: [file] }))
-      return navigator.share({ files: [file], title: name });
+    try {
+      var file = new File([bytes], name, { type: mime });
+      if (navigator.canShare && navigator.canShare({ files: [file] }))
+        return navigator.share({ files: [file], title: name })
+          .catch(function (e) {
+            if (e && e.name === "AbortError") return; // user cancelled
+            return saveBytes(name, mime, bytes);
+          });
+    } catch (e) { /* fall through to download */ }
     return saveBytes(name, mime, bytes);
   }
   function printBytes(name, mime, bytes) {
@@ -220,8 +228,11 @@
     var blob = new Blob([bytes], { type: mime });
     var url = URL.createObjectURL(blob);
     var w = window.open(url, "_blank");
-    if (w) setTimeout(function () { try { w.print(); } catch (e) {} }, 800);
-    return Promise.resolve();
+    if (w) { setTimeout(function () { try { w.print(); } catch (e) {} }, 800);
+      return Promise.resolve(); }
+    // Popup blocked (common in installed PWAs): download instead, honestly.
+    toast(t("printFallback"));
+    return saveBytes(name, mime, bytes);
   }
   function exportActionsHtml() {
     return '<div class="btnrow"><button class="btn" data-x="save">' + t("save") + "</button>" +
@@ -347,8 +358,9 @@
       tiles.map(function (x) {
         return '<button class="tile" data-go="' + x[0] + '"><span class="ic">' + x[1] +
           '</span><span class="t">' + t(x[2]) + '</span><span class="d">' + t(x[3]) + "</span></button>";
-      }).join("") + "</div>" +
+      }).join("") + "</div>" + installBannerHtml() +
       '<div class="note">' + esc(t("privacyNote")) + "</div></div>";
+    wireInstall();
     $app.querySelectorAll("[data-go]").forEach(function (b) {
       b.onclick = function () {
         var dest = b.dataset.go;
@@ -841,13 +853,13 @@
     });
     return tesseractPromise;
   }
-  function ocrArabicDataUrl(dataUrl) {
+  function ocrTesseractDataUrl(dataUrl, langs) {
     if (!navigator.onLine && !window.Tesseract) {
       // May still work if pack already cached; Tesseract will tell us.
     }
     toast(t("downloadingPack"));
     return loadTesseract().then(function (Tesseract) {
-      return Tesseract.createWorker(["ara", "fra", "eng"], 1, {
+      return Tesseract.createWorker(langs, 1, {
         workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
         corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0",
         langPath: "https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@main",
@@ -872,9 +884,12 @@
   SCREENS.ocr = function () {
     $app.innerHTML = header("ocr", true) + '<div class="main">' +
       '<p class="small">' + t("ocrHint") + "</p>" +
-      '<div class="note">' + t("arabicOcrNote") + "</div>" +
+      '<div class="note">' + t(N.isNative() ? "arabicOcrNote" : "browserOcrNote") + "</div>" +
       '<label>' + t("ocrEngine") + '</label><div class="chips" id="ocr-engine">' +
-      '<button class="chip on" data-engine="latin">' + t("latinOffline") + "</button>" +
+      '<button class="chip on" data-engine="latin">' +
+      t(N.isNative() ? "latinOffline" : "latinPack") +
+      (N.isNative() ? "" : ' <span class="example-badge">' + t("needsInternet") + "</span>") +
+      "</button>" +
       '<button class="chip" data-engine="arabic">' + t("arabicPack") +
       ' <span class="example-badge">' + t("needsInternet") + "</span></button></div>" +
       '<div class="btnrow"><button class="btn" id="ocr-cam">📷 ' + t("camera") + "</button>" +
@@ -898,7 +913,13 @@
           x.classList.toggle("on", x === c); }); };
     });
     function doOcr(dataUrl) {
-      return engine === "arabic" ? ocrArabicDataUrl(dataUrl) : ocrDataUrl(dataUrl);
+      if (engine === "arabic")
+        return ocrTesseractDataUrl(dataUrl, ["ara", "fra", "eng"]);
+      // Latin: ML Kit on-device in the Android shell; in the browser/PWA
+      // there is no ML Kit, so use Tesseract eng+fra packs (downloaded
+      // once, cached in IndexedDB, then offline) — never a dead button.
+      if (N.isNative()) return ocrDataUrl(dataUrl);
+      return ocrTesseractDataUrl(dataUrl, ["eng", "fra"]);
     }
     function runOcr(dataUrl) {
       var img = document.getElementById("ocr-img");
@@ -1709,9 +1730,11 @@
       (state.secure ? " checked" : "") + "> " + t("securePreview") + "</label>" +
       '<p class="small">' + t("privacyNote") + "</p>" +
       '<p class="small">' + t("adsNote") + "</p></div>" +
+      installBannerHtml() +
       '<div class="card"><h3>' + t("about") + "</h3>" +
       '<p class="small">' + t("appName") + " · " + t("version") + " 1.0.0<br>" +
       t("madeBy") + "</p></div></div>";
+    wireInstall();
     $app.querySelectorAll("[data-lang]").forEach(function (c) {
       c.onclick = function () { state.lang = c.dataset.lang; persist(); render(); }; });
     $app.querySelectorAll("[data-theme]").forEach(function (c) {
@@ -1727,6 +1750,48 @@
     var off = document.getElementById("st-pin-off");
     if (off) off.onclick = function () { state.pinHash = ""; persist(); render(); };
   };
+
+  /* ---------- PWA: install prompt + service worker (browser only) ---------- */
+  var deferredInstall = null;
+  function isStandalone() {
+    return (window.matchMedia &&
+      matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+  }
+  function installBannerHtml() {
+    if (N.isNative() || isStandalone()) return "";
+    return '<div class="card install-card"><h3>📲 ' + t("installApp") + "</h3>" +
+      '<p class="small">' + t("installHint") + "</p>" +
+      (deferredInstall
+        ? '<button class="btn" id="install-btn">📲 ' + t("installApp") + "</button>"
+        : '<p class="small">' + t("installSteps") + "</p>") + "</div>";
+  }
+  function wireInstall() {
+    var b = document.getElementById("install-btn");
+    if (!b) return;
+    b.onclick = function () {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function () {
+        deferredInstall = null; render();
+      }).catch(function () { deferredInstall = null; });
+    };
+  }
+  if (!N.isNative()) {
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault(); deferredInstall = e;
+      if (stack.length && stack[stack.length - 1].screen === "home") render();
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredInstall = null; toast(t("installDone"));
+      if (stack.length && stack[stack.length - 1].screen === "home") render();
+    });
+    if ("serviceWorker" in navigator && window.isSecureContext) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  }
 
   /* ---------- PIN lock + init ---------- */
   function pinScreen() {
